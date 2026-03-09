@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>التقرير اليومي – متحف العتبة العباسية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --brand:      #1a5f8b;
+  --brand-dk:   #0e3d5a;
+  --brand-md:   #1e6fa0;
+  --brand-soft: #e6f2f9;
+  --brand-pale: #f4f9fd;
+  --gold:       #b8922a;
+  --gold-lt:    #d4a94a;
+  --page:       #eef3f7;
+  --ink:        #111c26;
+  --ink2:       #2d4456;
+  --ink3:       #5a7287;
+  --ink4:       #98b0be;
+  --line:       #dce8f0;
+  --line2:      #c5d9e6;
+  --ok:         #177a50;
+  --err:        #a93226;
+  --r:  12px;
+  --rm:  8px;
+  --rs:  5px;
+  --s1: 0 1px 3px rgba(14,61,90,.06);
+  --s2: 0 4px 16px rgba(14,61,90,.09);
+  --s3: 0 10px 32px rgba(14,61,90,.13);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--page);color:var(--ink);font-size:14px;line-height:1.65;min-height:100vh}
+
+/* ─── WRAPPER ─── */
+.wrap{max-width:900px;margin:0 auto;padding:0 0 80px}
+
+/* ─── BANNER ─── */
+.banner{
+  background:linear-gradient(108deg, var(--brand-dk) 0%, var(--brand) 50%, var(--brand-md) 100%);
+  position:relative;overflow:hidden;
+}
+.banner::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.022) 0,rgba(255,255,255,.022) 1px,transparent 1px,transparent 44px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.022) 0,rgba(255,255,255,.022) 1px,transparent 1px,transparent 44px);
+  pointer-events:none;
+}
+.gold-bar{height:3px;background:linear-gradient(90deg,transparent,var(--gold-lt) 20%,var(--gold) 50%,var(--gold-lt) 80%,transparent)}
+.banner{background:linear-gradient(110deg,var(--brand-dk) 0%,var(--brand) 55%,var(--brand-md) 100%);position:relative;overflow:hidden;}
+.banner::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 48px),repeating-linear-gradient(-45deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 48px);pointer-events:none}
+
+/* Header strip: logo right | divider | project left */
+.h-strip{
+  display:flex;
+  align-items:center;
+  padding:28px 36px;
+  position:relative;z-index:1;
+  gap:0;
+}
+
+/* RIGHT: logo block */
+.hs-logo{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+}
+.hs-logo img{
+  width:82px;height:82px;
+  object-fit:contain;
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,.3));
+}
+.hs-logo-name{
+  color:rgba(255,255,255,.92);
+  font-size:12.5px;
+  font-weight:700;
+  text-align:center;
+  letter-spacing:.3px;
+  white-space:nowrap;
+}
+
+/* DIVIDER */
+.hs-div{
+  width:1px;
+  align-self:stretch;
+  background:rgba(255,255,255,.18);
+  margin:0 32px;
+  flex-shrink:0;
+  position:relative;
+}
+/* Gold dot on divider */
+.hs-div::before{
+  content:'';
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--gold-lt);
+}
+
+/* LEFT: project info */
+.hs-info{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.hs-en{
+  font-size:9.5px;
+  font-weight:600;
+  color:rgba(255,255,255,.4);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:9px;
+}
+.hs-project{
+  font-size:25px;
+  font-weight:900;
+  color:#fff;
+  line-height:1.2;
+  margin-bottom:5px;
+}
+.hs-sub{
+  font-size:12px;
+  color:rgba(255,255,255,.5);
+  margin-bottom:18px;
+}
+.hs-gline{width:28px;height:3px;background:var(--gold-lt);border-radius:2px;margin-bottom:14px}
+.hs-tags{display:flex;flex-wrap:wrap;gap:7px}
+.hs-tag{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:20px;
+  padding:3px 12px;
+  font-size:11px;
+  color:rgba(255,255,255,.7);
+  display:flex;align-items:center;gap:5px;
+}
+.hs-tdot{width:4px;height:4px;border-radius:50%;background:var(--gold-lt)}
+
+/* FOOTER bar */
+.h-foot{
+  background:rgba(0,0,0,.18);
+  border-top:1px solid rgba(255,255,255,.07);
+  padding:9px 36px;
+  display:flex;align-items:center;gap:18px;
+  position:relative;z-index:1;
+}
+.hf-item{font-size:11px;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:5px}
+.hf-item strong{color:rgba(255,255,255,.78);font-weight:600}
+.hf-sep{width:1px;height:12px;background:rgba(255,255,255,.15)}
+
+.content{padding:22px 22px 0}
+
+/* ─── WEBHOOK ─── */
+.wh{
+  display:flex;align-items:center;gap:11px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-right:3px solid var(--brand);
+  border-radius:var(--rm);
+  padding:11px 15px;
+  margin-bottom:18px;
+  box-shadow:var(--s1);
+}
+.wh-ic{font-size:15px;flex-shrink:0;color:var(--brand)}
+.wh-lb{font-size:11.5px;font-weight:700;color:var(--brand);white-space:nowrap}
+.wh input{flex:1;border:none;outline:none;font-family:'Cairo',sans-serif;font-size:12px;color:var(--ink3);direction:ltr;background:transparent}
+.wh input::placeholder{color:var(--ink4)}
+
+/* ─── STEPPER ─── */
+.stepper{display:flex;align-items:center;gap:0;margin-bottom:18px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.stepper::-webkit-scrollbar{display:none}
+.stp{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 13px;border-radius:30px;
+  background:#fff;border:1.5px solid var(--line);
+  font-size:12px;font-weight:600;color:var(--ink4);
+  cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0;
+}
+.stp:hover{color:var(--brand);border-color:var(--brand-soft);background:var(--brand-pale)}
+.stp.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.stp-n{
+  width:18px;height:18px;border-radius:50%;
+  background:var(--line);color:var(--ink3);
+  font-size:9.5px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;
+}
+.stp.active .stp-n{background:rgba(255,255,255,.25);color:#fff}
+.stp-sep{width:14px;height:1.5px;background:var(--line);flex-shrink:0}
+
+/* ─── SECTIONS ─── */
+.sec{
+  background:#fff;border:1px solid var(--line);
+  border-radius:var(--r);margin-bottom:13px;
+  overflow:hidden;box-shadow:var(--s1);
+  transition:box-shadow .22s;
+  animation:fadeup .32s ease both;
+}
+.sec:focus-within{box-shadow:var(--s2)}
+.sec:nth-child(1){animation-delay:.04s}.sec:nth-child(2){animation-delay:.08s}
+.sec:nth-child(3){animation-delay:.12s}.sec:nth-child(4){animation-delay:.16s}
+.sec:nth-child(5){animation-delay:.20s}.sec:nth-child(6){animation-delay:.24s}
+.sec:nth-child(7){animation-delay:.28s}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.sh{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 20px;
+  background:var(--brand-pale);
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+.sh::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;
+  width:3px;background:var(--brand);border-radius:0 3px 3px 0;
+}
+.sh-n{
+  width:28px;height:28px;border-radius:var(--rs);
+  background:var(--brand);color:#fff;
+  font-size:11px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sh-t{font-size:13.5px;font-weight:800;color:var(--brand-dk);flex:1}
+.sh-c{font-size:10.5px;color:var(--ink3);background:var(--line);border-radius:16px;padding:3px 10px;white-space:nowrap}
+.sb{padding:20px}
+
+/* ─── CONTROLS ─── */
+.row{display:grid;gap:12px;margin-bottom:12px}.row:last-child{margin-bottom:0}
+.c1{grid-template-columns:1fr}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}
+.f{display:flex;flex-direction:column;gap:5px}
+label{font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.3px}
+.req{color:var(--err)}
+input[type=text],input[type=date],input[type=number],textarea,select{
+  font-family:'Cairo',sans-serif;font-size:13.5px;color:var(--ink);
+  background:#fff;border:1.5px solid var(--line2);border-radius:var(--rs);
+  padding:9px 13px;width:100%;direction:rtl;
+  -webkit-appearance:none;appearance:none;
+  transition:border-color .18s,box-shadow .18s;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(26,95,139,.1)}
+input::placeholder,textarea::placeholder{color:var(--ink4)}
+textarea{resize:vertical;min-height:88px}
+input[type=date]{direction:ltr;text-align:center}
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='.5.5l5 5 5-5' stroke='%235a7287' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 11px center;padding-left:30px;
+}
+
+/* ─── STAFF ─── */
+.sg{border:1px solid var(--line);border-radius:var(--rm);overflow:hidden;margin-bottom:11px}
+.sg:last-of-type{margin-bottom:0}
+.sg-h{background:var(--brand-pale);padding:9px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.sg-bar{width:3px;height:14px;border-radius:2px;background:var(--brand);flex-shrink:0}
+.sg-lbl{font-size:11.5px;font-weight:700;color:var(--brand-dk)}
+.sg-b{padding:12px}
+.sl{display:flex;flex-direction:column;gap:6px}
+.si{display:flex;align-items:center;gap:7px}
+.si input{flex:1;font-size:13px}
+.si select{width:112px;flex-shrink:0;font-size:12px;padding:8px 26px 8px 8px}
+.sec-sub-title{
+  font-size:11px;font-weight:700;color:var(--ink4);
+  text-transform:uppercase;letter-spacing:1.5px;
+  margin:18px 0 10px;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-sub-title::before,.sec-sub-title::after{
+  content:'';flex:1;height:1px;background:var(--line);
+}
+
+/* Crew card */
+.crew-card{
+  border:1.5px solid var(--line);
+  border-radius:var(--rm);
+  overflow:hidden;
+  margin-bottom:10px;
+  background:#fff;
+}
+.crew-card-head{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;
+  background:var(--brand-pale);
+  border-bottom:1px solid var(--line);
+}
+.crew-type-input{
+  flex:1;
+  font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;
+  color:var(--brand-dk);
+  border:none;background:transparent;
+  outline:none;
+}
+.crew-type-input::placeholder{color:var(--ink4)}
+.crew-card-body{padding:12px}
+
+/* Contractor block inside crew */
+.contractor-block{
+  background:var(--brand-pale);
+  border:1px solid var(--line);
+  border-radius:var(--rs);
+  padding:10px 12px;
+  margin-bottom:8px;
+}
+.contractor-block:last-of-type{margin-bottom:0}
+.cb-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cb-label{font-size:11px;font-weight:700;color:var(--ink3)}
+.cb-body{display:flex;flex-direction:column;gap:6px}
+
+/* Add crew button */
+.btn-add-crew{
+  width:100%;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px;
+  background:transparent;
+  border:2px dashed var(--line2);
+  border-radius:var(--rm);
+  color:var(--brand);
+  font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;
+  cursor:pointer;
+  transition:all .2s;
+  margin-top:4px;
+}
+.btn-add-crew:hover{border-color:var(--brand);background:var(--brand-pale)}
+
+/* Add contractor button inside crew */
+.btn-add-cont{
+  width:100%;margin-top:8px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:7px;
+  background:rgba(26,95,139,.06);
+  border:1.5px dashed var(--brand-soft);
+  border-radius:var(--rs);
+  color:var(--brand-md);
+  font-family:'Cairo',sans-serif;
+  font-size:12px;font-weight:600;
+  cursor:pointer;transition:all .18s;
+}
+.btn-add-cont:hover{background:var(--brand-soft);border-color:var(--brand)}
+
+.crew-section-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:16px 0 10px;
+}
+.crew-section-title{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;color:var(--brand-dk);
+}
+.crew-section-hint{font-size:11px;color:var(--ink4)}
+
+/* Dynamic crew block */
+.crew-block{
+  border:1.5px solid var(--line);
+  border-radius:var(--rm);
+  overflow:hidden;
+  margin-bottom:11px;
+  transition:box-shadow .2s;
+}
+.crew-block:focus-within{box-shadow:var(--s2)}
+
+.crew-head{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;
+  background:linear-gradient(90deg,var(--brand-pale),#fff);
+  border-bottom:1px solid var(--line);
+}
+.crew-type-input{
+  flex:1;border:none!important;background:transparent!important;
+  font-size:13px!important;font-weight:700!important;
+  color:var(--brand-dk)!important;padding:0!important;
+  box-shadow:none!important;
+}
+.crew-type-input::placeholder{color:var(--ink4)!important;font-weight:400!important}
+.crew-type-input:focus{box-shadow:none!important;border:none!important}
+.crew-del-btn{
+  width:26px;height:26px;flex-shrink:0;
+  background:transparent;border:1px solid var(--line2);
+  border-radius:5px;color:var(--ink4);font-size:12px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.crew-del-btn:hover{background:#fbeae8;border-color:#dba09a;color:var(--err)}
+
+.crew-body{padding:12px}
+
+/* Contractor sub-block inside crew */
+.contractor-block{
+  background:var(--brand-pale);
+  border:1px solid var(--line);
+  border-radius:var(--rs);
+  padding:11px 12px;
+  margin-bottom:9px;
+  position:relative;
+}
+.contractor-block:last-of-type{margin-bottom:0}
+.contractor-header{
+  display:flex;align-items:center;gap:8px;margin-bottom:9px;
+}
+.contractor-num{
+  width:20px;height:20px;border-radius:50%;
+  background:var(--brand);color:#fff;
+  font-size:9.5px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.contractor-name-input{
+  flex:1;font-size:13px!important;font-weight:600!important;
+}
+.contractor-row{display:flex;align-items:center;gap:9px;margin-top:8px}
+.contractor-row label{font-size:11px;white-space:nowrap;margin:0;color:var(--ink3)}
+.contractor-row select{flex:1;font-size:12px;padding:7px 26px 7px 8px}
+.contractor-row input[type=number]{width:70px;flex-shrink:0;text-align:center;font-weight:700}
+.contractor-row span{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+
+.btn-add-contractor{
+  width:100%;margin-top:10px;
+  background:rgba(26,95,139,.06);
+  border:1.5px dashed rgba(26,95,139,.25);
+  border-radius:var(--rs);
+  color:var(--brand);font-family:'Cairo',sans-serif;
+  font-size:12px;font-weight:600;padding:7px;
+  cursor:pointer;transition:all .18s;
+}
+.btn-add-contractor:hover{background:var(--brand-soft);border-color:var(--brand)}
+
+.btn-add-crew{
+  width:100%;
+  background:#fff;
+  border:2px dashed var(--line2);
+  border-radius:var(--rm);
+  color:var(--brand);font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;
+  padding:12px;cursor:pointer;
+  transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:4px;
+}
+.btn-add-crew:hover{border-color:var(--brand);background:var(--brand-pale)}
+
+
+/* ── Crew Divider ── */
+.crew-divider{
+  display:flex;align-items:center;gap:10px;
+  margin:18px 0 14px;
+}
+.crew-divider-line{flex:1;height:1px;background:var(--line)}
+.crew-divider-label{
+  font-size:11px;font-weight:700;
+  color:var(--ink3);
+  white-space:nowrap;
+  padding:0 4px;
+}
+
+/* ── Crew Block ── */
+.crew-block{
+  border:1.5px solid var(--line);
+  border-radius:var(--rm);
+  overflow:hidden;
+  margin-bottom:12px;
+  transition:box-shadow .2s;
+}
+.crew-block:focus-within{box-shadow:var(--s2)}
+
+.crew-head{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;
+  background:linear-gradient(90deg,var(--brand-pale) 0%,#fff 100%);
+  border-bottom:1px solid var(--line);
+}
+.crew-type-inp{
+  flex:1;border:none;background:transparent;
+  font-family:'Cairo',sans-serif;
+  font-size:13.5px;font-weight:700;color:var(--brand-dk);
+  padding:0;outline:none;
+}
+.crew-type-inp::placeholder{color:var(--ink4);font-weight:400}
+
+/* ── Contractor Card ── */
+.ctr-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--rs);
+  padding:12px 13px;
+  margin-bottom:8px;
+  position:relative;
+}
+.ctr-card:last-of-type{margin-bottom:0}
+.ctr-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ctr-badge{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--brand);color:#fff;
+  font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.ctr-name{flex:1}
+.ctr-row{
+  display:flex;align-items:center;gap:10px;
+  background:var(--brand-pale);
+  border-radius:var(--rs);
+  padding:7px 10px;
+}
+.ctr-row label{font-size:11px;font-weight:700;color:var(--ink3);white-space:nowrap;margin:0}
+.ctr-row select{flex:1;font-size:12px;padding:6px 24px 6px 8px;background:#fff}
+.ctr-row input[type=number]{
+  width:68px;flex-shrink:0;
+  text-align:center;font-weight:700;font-size:13px;
+}
+.ctr-row .unit{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+
+.crew-body{padding:12px}
+.ctr-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+
+/* Add contractor button */
+.btn-add-ctr{
+  width:100%;background:rgba(26,95,139,.05);
+  border:1.5px dashed rgba(26,95,139,.22);
+  border-radius:var(--rs);
+  color:var(--brand);font-family:'Cairo',sans-serif;
+  font-size:12.5px;font-weight:600;
+  padding:8px;cursor:pointer;transition:all .18s;
+}
+.btn-add-ctr:hover{background:var(--brand-soft);border-color:var(--brand)}
+
+/* Add crew button */
+#btnAddCrew{
+  width:100%;margin-top:4px;
+  background:#fff;
+  border:2px dashed var(--line2);
+  border-radius:var(--rm);
+  color:var(--brand);font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;
+  padding:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .2s;
+}
+#btnAddCrew:hover{border-color:var(--brand);background:var(--brand-pale)}
+
+.badd{
+  width:100%;margin-top:9px;background:transparent;
+  border:1.5px dashed var(--line2);border-radius:var(--rs);
+  color:var(--brand);font-family:'Cairo',sans-serif;
+  font-size:12.5px;font-weight:600;padding:7px;cursor:pointer;transition:all .18s;
+}
+.badd:hover{border-color:var(--brand);background:var(--brand-pale)}
+.brm{
+  width:26px;height:26px;flex-shrink:0;background:transparent;
+  border:1px solid var(--line2);border-radius:5px;color:var(--ink4);
+  font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.brm:hover{background:#fbeae8;border-color:#dba09a;color:var(--err)}
+.wrow{
+  display:flex;align-items:center;gap:9px;margin-top:9px;
+  padding:8px 12px;background:var(--brand-pale);
+  border-radius:var(--rs);border:1px solid var(--line);
+}
+.wrow label{margin:0;white-space:nowrap;font-size:11.5px}
+.wrow input{width:62px;flex-shrink:0;text-align:center;font-weight:700}
+.wrow span{font-size:11.5px;color:var(--ink3)}
+
+/* ─── WORKS ─── */
+.wl{display:flex;flex-direction:column;gap:5px}
+.wi{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 13px;border:1.5px solid var(--line);
+  border-radius:var(--rs);background:#fff;transition:all .15s;
+}
+.wi:has(.wck:checked){border-color:rgba(23,122,80,.28);background:#f2faf6}
+.wck{width:16px;height:16px;accent-color:var(--ok);cursor:pointer;flex-shrink:0}
+.wi input[type=text]{border:none;background:transparent;box-shadow:none;padding:0;font-size:13.5px}
+.wi input[type=text]:focus{box-shadow:none;border:none}
+
+/* ─── TABLE ─── */
+.tw{overflow-x:auto;border-radius:var(--rm);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--brand)}
+th{padding:10px 13px;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.92);text-align:right;white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--line);transition:background .12s}
+tbody tr:last-child{border:none}
+tbody tr:hover{background:var(--brand-pale)}
+td{padding:5px 7px}
+td input{padding:7px 9px;font-size:13px;border-color:var(--line)}
+
+/* ─── MATERIALS DYNAMIC ─── */
+.mat-block{
+  border:1.5px solid var(--line);
+  border-radius:var(--rm);
+  overflow:hidden;
+  margin-bottom:12px;
+  transition:box-shadow .2s;
+}
+.mat-block:focus-within{box-shadow:var(--s2)}
+
+.mat-head{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;
+  background:linear-gradient(90deg,var(--brand-pale) 0%,#fff 100%);
+  border-bottom:1px solid var(--line);
+}
+.mat-type-inp{
+  flex:1;border:none;background:transparent;
+  font-family:'Cairo',sans-serif;
+  font-size:13.5px;font-weight:700;color:var(--brand-dk);
+  padding:0;outline:none;
+}
+.mat-type-inp::placeholder{color:var(--ink4);font-weight:400}
+.mat-icon{
+  width:28px;height:28px;border-radius:var(--rs);
+  background:var(--brand);color:#fff;
+  font-size:13px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.mat-count{
+  font-size:10px;font-weight:700;
+  color:var(--ink4);background:var(--line);
+  border-radius:16px;padding:2px 9px;white-space:nowrap;
+}
+.mat-body{padding:12px}
+.mat-items{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+
+/* Material item card */
+.mat-item{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--rs);
+  padding:12px 13px;
+  position:relative;
+  transition:border-color .15s;
+}
+.mat-item:hover{border-color:var(--line2)}
+.mat-item-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mat-item-badge{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--gold);color:#fff;
+  font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.mat-item-desc{flex:1}
+.mat-item-row{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;
+  background:var(--brand-pale);
+  border-radius:var(--rs);
+  padding:8px 10px;
+}
+.mat-item-row .f{gap:3px}
+.mat-item-row label{font-size:10px;font-weight:700;color:var(--ink3);margin:0}
+.mat-item-row input,.mat-item-row select{
+  font-size:12.5px;padding:6px 9px;
+}
+.mat-item-row input[type=number]{text-align:center;font-weight:700}
+
+.btn-add-mat-item{
+  width:100%;background:rgba(26,95,139,.05);
+  border:1.5px dashed rgba(26,95,139,.22);
+  border-radius:var(--rs);
+  color:var(--brand);font-family:'Cairo',sans-serif;
+  font-size:12.5px;font-weight:600;
+  padding:8px;cursor:pointer;transition:all .18s;
+}
+.btn-add-mat-item:hover{background:var(--brand-soft);border-color:var(--brand)}
+
+#btnAddMatCat{
+  width:100%;margin-top:4px;
+  background:#fff;
+  border:2px dashed var(--line2);
+  border-radius:var(--rm);
+  color:var(--brand);font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;
+  padding:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .2s;
+}
+#btnAddMatCat:hover{border-color:var(--brand);background:var(--brand-pale)}
+
+/* quick-pick category chips */
+.mat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.mat-chip{
+  background:var(--brand-pale);
+  border:1.5px solid var(--line);
+  border-radius:20px;
+  padding:5px 14px;
+  font-family:'Cairo',sans-serif;
+  font-size:11.5px;font-weight:600;
+  color:var(--brand-dk);
+  cursor:pointer;transition:all .18s;
+  display:flex;align-items:center;gap:5px;
+}
+.mat-chip:hover{border-color:var(--brand);background:var(--brand-soft)}
+.mat-chip-icon{font-size:13px}
+
+/* ─── UPLOAD ─── */
+.upload{
+  border:2px dashed var(--line2);border-radius:var(--rm);
+  padding:30px 20px;text-align:center;cursor:pointer;
+  transition:all .2s;background:var(--brand-pale);
+}
+.upload:hover{border-color:var(--brand);background:var(--brand-soft)}
+.upload input{display:none}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:12px}
+.pgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.pgrid > div{position:relative;border-radius:6px;overflow:hidden}
+
+/* ─── NOTES ─── */
+.ni{background:var(--brand-pale);border:1.5px solid var(--line);border-radius:var(--rs);padding:14px}
+.ni textarea{background:transparent;border:none;padding:0;min-height:80px}
+.ni textarea:focus{box-shadow:none;border:none}
+
+/* ─── SUBMIT ─── */
+.subbar{
+  background:#fff;border:1px solid var(--line);
+  border-radius:var(--r);padding:17px 22px;
+  box-shadow:var(--s2);margin-top:20px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.sub-info{display:flex;flex-direction:column;gap:2px}
+.sub-lbl{font-size:10px;color:var(--ink4);letter-spacing:.6px;text-transform:uppercase}
+.sub-val{font-size:13px;font-weight:700;color:var(--ink2)}
+.sub-btns{display:flex;gap:9px}
+.breset{
+  background:transparent;border:1.5px solid var(--line2);
+  border-radius:var(--rs);color:var(--ink3);
+  font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;
+  padding:10px 20px;cursor:pointer;transition:all .18s;
+}
+.breset:hover{border-color:var(--ink3);color:var(--ink)}
+.bsend{
+  background:linear-gradient(130deg,var(--brand-md) 0%,var(--brand-dk) 100%);
+  border:none;border-radius:var(--rs);color:#fff;
+  font-family:'Cairo',sans-serif;font-size:13.5px;font-weight:800;
+  padding:10px 28px;cursor:pointer;
+  transition:all .22s;box-shadow:0 4px 14px rgba(14,61,90,.3);
+  display:flex;align-items:center;gap:8px;
+}
+.bsend:hover{transform:translateY(-1px);box-shadow:0 7px 22px rgba(14,61,90,.38)}
+.bsend:active{transform:translateY(0)}
+.bsend:disabled{opacity:.65;pointer-events:none}
+
+/* ─── TOAST ─── */
+.toast{
+  position:fixed;top:20px;left:50%;
+  transform:translateX(-50%) translateY(-80px);
+  background:#fff;border:1.5px solid var(--line);
+  border-radius:var(--rm);padding:12px 20px;
+  font-size:13px;font-weight:700;z-index:9999;
+  box-shadow:var(--s3);display:flex;align-items:center;gap:9px;
+  white-space:nowrap;
+  transition:transform .42s cubic-bezier(.34,1.56,.64,1);
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.ok{border-right:4px solid var(--ok)}
+.toast.err{border-right:4px solid var(--err)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:640px){
+  .c2,.c3{grid-template-columns:1fr}
+  .h-strip{flex-direction:column;padding:22px 20px;gap:20px;text-align:center}
+  .hs-div{width:60%;height:1px;align-self:auto;margin:0 auto}
+  .hs-div::before{top:50%;left:50%}
+  .hs-tags{justify-content:center}
+  .h-foot{flex-wrap:wrap;gap:8px;padding:9px 20px}
+  .stp-sep{width:8px}
+  .subbar{flex-direction:column;align-items:stretch}
+  .sub-btns{justify-content:flex-end}
+  .mat-item-row{grid-template-columns:1fr 1fr !important}
+  .mat-chips{gap:5px}
+  .mat-chip{font-size:10.5px;padding:4px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- BANNER -->
+<div class="banner">
+  <div class="gold-bar"></div>
+
+  <div class="h-strip">
+
+    <!-- RIGHT: Logo + Company Name -->
+    <div class="hs-logo">
+      <img src="data:image/png;base64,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" alt="شركة أرض القدس"/>
+      <div class="hs-logo-name">شركة أرض القدس</div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="hs-div"></div>
+
+    <!-- LEFT: Project Info -->
+    <div class="hs-info">
+      <div class="hs-en">Al-Quds Engineering Construction Co.</div>
+      <div class="hs-project">متحف العتبة العباسية المقدسة</div>
+      <div class="hs-sub">نظام التقارير اليومية للموقع الإنشائي</div>
+
+    </div>
+
+  </div>
+
+  <div class="h-foot">
+    <div class="hf-item">التقرير اليومي للموقع</div>
+    <div class="hf-sep"></div>
+    <div class="hf-item"><strong id="todayLbl">—</strong></div>
+    <div class="hf-sep"></div>
+    <div class="hf-item">إصدار 3.0</div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- Webhook Config (admin only - click 3 times on logo to show) -->
+  <div class="wh" id="whConfig" style="display:none">
+    <span class="wh-ic">🔗</span>
+    <span class="wh-lb">Webhook URL</span>
+    <input type="text" id="webhookUrl" placeholder="https://your-n8n-domain.com/webhook/daily-report" dir="ltr"/>
+  </div>
+
+  <div class="stepper">
+    <div class="stp active" onclick="goS('s1')"><span class="stp-n">١</span>معلومات</div>
+    <div class="stp-sep"></div>
+    <div class="stp" onclick="goS('s2')"><span class="stp-n">٢</span>الكوادر</div>
+    <div class="stp-sep"></div>
+    <div class="stp" onclick="goS('s3')"><span class="stp-n">٣</span>الأعمال</div>
+    <div class="stp-sep"></div>
+    <div class="stp" onclick="goS('s4')"><span class="stp-n">٤</span>صور الأعمال</div>
+    <div class="stp-sep"></div>
+    <div class="stp" onclick="goS('s5')"><span class="stp-n">٥</span>المواد</div>
+    <div class="stp-sep"></div>
+    <div class="stp" onclick="goS('s6')"><span class="stp-n">٦</span>صور المواد</div>
+    <div class="stp-sep"></div>
+    <div class="stp" onclick="goS('s7')"><span class="stp-n">٧</span>ملاحظات</div>
+  </div>
+
+  <form id="rf">
+
+  <!-- 1 -->
+  <div class="sec" id="s1">
+    <div class="sh"><div class="sh-n">١</div><div class="sh-t">المعلومات الأساسية للتقرير</div></div>
+    <div class="sb">
+      <div class="row c3">
+        <div class="f"><label>تاريخ التقرير <span class="req">*</span></label><input type="date" id="rDate" required/></div>
+        <div class="f"><label>رقم التقرير</label><input type="text" id="rRef" placeholder="مثال: تقرير رقم ٤٥"/></div>
+        <div class="f"><label>حالة الطقس</label>
+          <select id="rWeather">
+            <option>☀️ صافٍ ومشمس</option><option>⛅ غائم جزئياً</option>
+            <option>☁️ غائم</option><option>🌧️ ممطر</option>
+            <option>💨 رياح قوية</option><option>🌡️ حار جداً</option>
+          </select>
+        </div>
+      </div>
+      <div class="row c2">
+        <div class="f"><label>المرحلة الإنشائية</label><input type="text" id="rPhase" placeholder="مثال: تسليح سقف الطابق الأول – الجوين الأول"/></div>
+        <div class="f"><label>منظم التقرير</label><input type="text" id="rReporter" placeholder="الاسم الكامل"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="sec" id="s2">
+    <div class="sh">
+      <div class="sh-n">٢</div>
+      <div class="sh-t">الكوادر العاملة في الموقع</div>
+      <span class="sh-c">الحضور اليومي</span>
+    </div>
+    <div class="sb">
+
+      <!-- الكادر الهندسي -->
+      <div class="sg">
+        <div class="sg-h"><div class="sg-bar"></div><div class="sg-lbl">الكادر الهندسي — أرض القدس</div></div>
+        <div class="sg-b">
+          <div class="sl" id="engList">
+            <div class="si"><input type="text" value="م. سجاد حميد"/><button type="button" class="brm" onclick="rmS(this)">✕</button></div>
+            <div class="si"><input type="text" value="م. الحسين فتح الله"/><button type="button" class="brm" onclick="rmS(this)">✕</button></div>
+            <div class="si"><input type="text" value="م. محمد ضياء"/><button type="button" class="brm" onclick="rmS(this)">✕</button></div>
+            <div class="si"><input type="text" value="م. محمد سجاد"/><button type="button" class="brm" onclick="rmS(this)">✕</button></div>
+          </div>
+          <button type="button" class="badd" onclick="addS('engList')">+ إضافة مهندس</button>
+        </div>
+      </div>
+
+      <!-- الكادر الفني -->
+      <div class="sg">
+        <div class="sg-h"><div class="sg-bar"></div><div class="sg-lbl">الكادر الفني — أرض القدس</div></div>
+        <div class="sg-b">
+          <div class="sl" id="techList">
+            <div class="si"><input type="text" value="مرتضى مزعل"/><select><option>فورمن</option><option>إداري</option><option>مطبخ</option><option>باب الموقع</option><option>عامل</option></select><button type="button" class="brm" onclick="rmS(this)">✕</button></div>
+            <div class="si"><input type="text" value="أمير قاسم"/><select><option>فورمن</option><option selected>إداري</option><option>مطبخ</option><option>باب الموقع</option><option>عامل</option></select><button type="button" class="brm" onclick="rmS(this)">✕</button></div>
+            <div class="si"><input type="text" value="علي صبيح"/><select><option>فورمن</option><option>إداري</option><option selected>مطبخ</option><option>باب الموقع</option><option>عامل</option></select><button type="button" class="brm" onclick="rmS(this)">✕</button></div>
+            <div class="si"><input type="text" value="سلمان جاسم"/><select><option>فورمن</option><option>إداري</option><option>مطبخ</option><option selected>باب الموقع</option><option>عامل</option></select><button type="button" class="brm" onclick="rmS(this)">✕</button></div>
+          </div>
+          <button type="button" class="badd" onclick="addSR('techList','فورمن|إداري|مطبخ|باب الموقع|عامل')">+ إضافة فني</button>
+          <div class="wrow"><label>عدد العمال</label><input type="number" id="wAlq" value="7" min="0"/><span>عامل</span></div>
+        </div>
+      </div>
+
+      <!-- الكوادر الثانوية -->
+      <div class="crew-divider">
+        <span class="crew-divider-line"></span>
+        <span class="crew-divider-label">الكوادر الثانوية</span>
+        <span class="crew-divider-line"></span>
+      </div>
+
+      <div id="crewContainer"></div>
+
+      <button type="button" id="btnAddCrew">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        إضافة كادر جديد
+      </button>
+
+    </div>
+  </div>
+
+  <div class="sec" id="s3">
+    <div class="sh"><div class="sh-n">٣</div><div class="sh-t">الأعمال الجارية</div><span class="sh-c">✓ حدد المنجز</span></div>
+    <div class="sb">
+      <div class="wl" id="worksList"></div>
+      <button type="button" class="badd" style="margin-top:9px" onclick="addWork()">+ إضافة عمل جديد</button>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="sec" id="s4">
+    <div class="sh"><div class="sh-n">٤</div><div class="sh-t">صور الأعمال الجارية في الموقع</div><span class="sh-c">اختياري</span></div>
+    <div class="sb">
+      <div class="upload" onclick="document.getElementById('worksPhotoInput').click()">
+        <input type="file" id="worksPhotoInput" accept="image/*" multiple onchange="previewPhotosTo(this,'worksPhotoGrid')"/>
+        <div style="font-size:28px;opacity:.4;margin-bottom:8px">🏗️</div>
+        <div style="font-size:13px;font-weight:700;color:var(--ink2)">انقر لرفع صور الأعمال الجارية</div>
+        <div style="font-size:11px;color:var(--ink4);margin-top:3px">PNG · JPG · WEBP — صور متعددة دفعة واحدة</div>
+      </div>
+      <div class="pgrid" id="worksPhotoGrid"></div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="sec" id="s5">
+    <div class="sh"><div class="sh-n">٥</div><div class="sh-t">المواد الواردة للموقع</div><span class="sh-c">جميع أنواع المواد</span></div>
+    <div class="sb">
+
+      <div id="matContainer"></div>
+
+      <button type="button" id="btnAddMatCat">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        إضافة فئة مواد جديدة
+      </button>
+
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="sec" id="s6">
+    <div class="sh"><div class="sh-n">٦</div><div class="sh-t">صور المواد الواصلة</div><span class="sh-c">اختياري</span></div>
+    <div class="sb">
+      <div class="upload" onclick="document.getElementById('matsPhotoInput').click()">
+        <input type="file" id="matsPhotoInput" accept="image/*" multiple onchange="previewPhotosTo(this,'matsPhotoGrid')"/>
+        <div style="font-size:28px;opacity:.4;margin-bottom:8px">📦</div>
+        <div style="font-size:13px;font-weight:700;color:var(--ink2)">انقر لرفع صور المواد الواصلة</div>
+        <div style="font-size:11px;color:var(--ink4);margin-top:3px">PNG · JPG · WEBP — صور متعددة دفعة واحدة</div>
+      </div>
+      <div class="pgrid" id="matsPhotoGrid"></div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="sec" id="s7">
+    <div class="sh"><div class="sh-n">٧</div><div class="sh-t">ملاحظات إضافية في الموقع</div></div>
+    <div class="sb">
+      <div class="ni"><textarea id="notes" placeholder="أي ملاحظات طارئة، مشاكل تقنية، توصيات للمشرف، أو تعليمات للغد…"></textarea></div>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="subbar">
+    <div class="sub-info">
+      <div class="sub-lbl">تاريخ التقرير</div>
+      <div class="sub-val" id="dateLbl">—</div>
+    </div>
+    <div class="sub-btns">
+      <button type="button" class="breset" onclick="resetForm()">مسح الكل</button>
+      <button type="submit" class="bsend" id="subBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+        إرسال التقرير
+      </button>
+    </div>
+  </div>
+
+  </form>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TODAY = new Date().toISOString().split('T')[0];
+document.getElementById('rDate').value = TODAY;
+
+function fmtDate(v) {
+  const d = v ? new Date(v + 'T00:00:00') : new Date();
+  return d.toLocaleDateString('ar-IQ', {weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+const todayFmt = fmtDate(TODAY);
+document.getElementById('dateLbl').textContent = todayFmt;
+document.getElementById('todayLbl').textContent = todayFmt;
+
+document.getElementById('rDate').addEventListener('change', e => {
+  const v = fmtDate(e.target.value);
+  document.getElementById('dateLbl').textContent = v;
+  document.getElementById('todayLbl').textContent = v;
+});
+
+// Works default
+const WD = [
+  'استمرار أعمال تسليح سقف الطابق الأول – الجوين الأول',
+  'استمرار فرش طبقة التسليح الثانية للسقف',
+  'استمرار أعمال ربط حديد التسليح',
+  'استمرار أعمال نجارة الجوين',
+  'استمرار أعمال نجارة الكسرات الديكورية في طلاعات السقف',
+  'أعمال الإنضاج لخرسانة قاعدة التاور كرين',
+  'استمرار أعمال تنظيف السرداب وتحميل الأنقاض',
+  'الفحص المختبري لقياس حديد 16 ملم',
+];
+const WL = document.getElementById('worksList');
+WD.forEach(t => WL.appendChild(mkW(t, true)));
+
+function mkW(t='', c=false) {
+  const d = document.createElement('div'); d.className='wi';
+  d.innerHTML = '<input type="checkbox" class="wck"' + (c?' checked':'') + '>' +
+    '<input type="text" value="' + t.replace(/"/g,'&quot;') + '" placeholder="وصف العمل">' +
+    '<button type="button" class="brm" onclick="this.closest(&quot;.wi&quot;).remove()">✕</button>';
+  return d;
+}
+
+// ═══════════════════════════════════════
+//  SECONDARY CREWS — Dynamic System
+// ═══════════════════════════════════════
+let _crewId = 0;
+
+function deleteCrew(btn) {
+  btn.closest('.crew-block').remove();
+}
+
+function addContractor(btn) {
+  const list = btn.previousElementSibling; // .ctr-list
+  const num  = list.children.length + 1;
+
+  const card = document.createElement('div');
+  card.className = 'ctr-card';
+
+  // Badge + name + delete
+  const top = document.createElement('div'); top.className = 'ctr-top';
+  const badge = document.createElement('div'); badge.className = 'ctr-badge'; badge.textContent = num;
+  const nameInp = document.createElement('input');
+  nameInp.type = 'text'; nameInp.className = 'ctr-name';
+  nameInp.placeholder = 'اسم المقاول / الفورمن / المسؤول';
+  nameInp.style.cssText = 'flex:1;font-size:13px';
+  const rmBtn = document.createElement('button');
+  rmBtn.type='button'; rmBtn.className='brm'; rmBtn.textContent='✕';
+  rmBtn.onclick = function(){
+    card.remove();
+    renumberCtrs(list);
+  };
+  top.append(badge, nameInp, rmBtn);
+
+  // Role + workers row
+  const row = document.createElement('div'); row.className = 'ctr-row';
+  const lbl1 = document.createElement('label'); lbl1.textContent = 'الدور';
+  const sel = document.createElement('select');
+  ['مقاول','فورمن','مساعد فورمن','مشرف'].forEach(function(r){
+    const o = document.createElement('option'); o.textContent = r; sel.appendChild(o);
+  });
+  const lbl2 = document.createElement('label'); lbl2.textContent = 'عدد العمال'; lbl2.style.marginRight = '6px';
+  const wInp = document.createElement('input'); wInp.type='number'; wInp.value='0'; wInp.min='0';
+  const unit = document.createElement('span'); unit.className='unit'; unit.textContent='عامل';
+  row.append(lbl1, sel, lbl2, wInp, unit);
+
+  card.append(top, row);
+  list.appendChild(card);
+  nameInp.focus();
+  renumberCtrs(list);
+}
+
+function renumberCtrs(list) {
+  list.querySelectorAll('.ctr-badge').forEach(function(b, i){ b.textContent = i+1; });
+}
+
+function addCrew(defaultName) {
+  _crewId++;
+  const block = document.createElement('div');
+  block.className = 'crew-block';
+
+  // Head: colored bar + type input + delete button
+  const head = document.createElement('div'); head.className = 'crew-head';
+  const bar  = document.createElement('div'); bar.className = 'sg-bar';
+  const typeInp = document.createElement('input');
+  typeInp.className = 'crew-type-inp';
+  typeInp.type = 'text';
+  typeInp.placeholder = 'نوع الكادر — مثال: نجارة، تسليح، حفر، كهرباء…';
+  typeInp.value = defaultName || '';
+  const delBtn = document.createElement('button');
+  delBtn.type='button'; delBtn.className='brm';
+  delBtn.setAttribute('title','حذف الكادر');
+  delBtn.textContent='✕';
+  delBtn.onclick = function(){ deleteCrew(this); };
+  head.append(bar, typeInp, delBtn);
+
+  // Body: contractor list + add button
+  const body   = document.createElement('div'); body.className = 'crew-body';
+  const list   = document.createElement('div'); list.className = 'ctr-list';
+  const addBtn = document.createElement('button');
+  addBtn.type='button'; addBtn.className='btn-add-ctr';
+  addBtn.textContent = '+ إضافة مقاول / مسؤول';
+  addBtn.onclick = function(){ addContractor(this); };
+  body.append(list, addBtn);
+
+  block.append(head, body);
+  document.getElementById('crewContainer').appendChild(block);
+  typeInp.focus();
+  // Auto-add first contractor row
+  addContractor(addBtn);
+  return block;
+}
+
+function setContractorValues(block, ctrIndex, name, role, workers) {
+  const cards = block.querySelectorAll('.ctr-card');
+  if (!cards[ctrIndex]) return;
+  const card = cards[ctrIndex];
+  card.querySelector('.ctr-name').value = name;
+  const sel = card.querySelector('select');
+  for (let i=0; i<sel.options.length; i++) {
+    if (sel.options[i].text === role) { sel.selectedIndex = i; break; }
+  }
+  card.querySelector('input[type=number]').value = workers;
+}
+
+// Pre-fill default crews from project data
+(function initCrews(){
+  const c1 = addCrew('النجارة');
+  setContractorValues(c1, 0, 'علي زيدان', 'مقاول', 11);
+  addContractor(c1.querySelector('.btn-add-ctr'));
+  setContractorValues(c1, 1, 'علاء', 'فورمن', 0);
+
+  const c2 = addCrew('التسليح');
+  setContractorValues(c2, 0, 'عباس الحداد', 'مقاول', 11);
+})();
+
+document.getElementById('btnAddCrew').onclick = function(){ addCrew(''); };
+
+function collectCrews() {
+  return Array.from(document.querySelectorAll('.crew-block')).map(function(block){
+    const crewType = block.querySelector('.crew-type-inp').value.trim();
+    const contractors = Array.from(block.querySelectorAll('.ctr-card')).map(function(card){
+      const name    = card.querySelector('.ctr-name').value.trim();
+      const role    = card.querySelector('select').value;
+      const workers = parseInt(card.querySelector('input[type=number]').value) || 0;
+      return name ? {name, role, workers} : null;
+    }).filter(Boolean);
+    return crewType ? {crew_type: crewType, contractors} : null;
+  }).filter(Boolean);
+}
+
+
+
+// ═══════════════════════════════════════
+//  STAFF HELPERS (Engineering + Technical)
+// ═══════════════════════════════════════
+function addS(id) {
+  const list = document.getElementById(id);
+  const row = document.createElement('div'); row.className = 'si';
+  const inp = document.createElement('input'); inp.type='text'; inp.placeholder='الاسم الكامل';
+  const btn = document.createElement('button'); btn.type='button'; btn.className='brm'; btn.textContent='✕';
+  btn.onclick = function(){ row.remove(); };
+  row.append(inp, btn);
+  list.appendChild(row); inp.focus();
+}
+function addSR(id, roles) {
+  const list = document.getElementById(id);
+  const row = document.createElement('div'); row.className = 'si';
+  const inp = document.createElement('input'); inp.type='text'; inp.placeholder='الاسم الكامل';
+  const sel = document.createElement('select');
+  roles.split('|').forEach(function(r){ const o=document.createElement('option'); o.textContent=r; sel.appendChild(o); });
+  const btn = document.createElement('button'); btn.type='button'; btn.className='brm'; btn.textContent='✕';
+  btn.onclick = function(){ row.remove(); };
+  row.append(inp, sel, btn);
+  list.appendChild(row); inp.focus();
+}
+function rmS(b) { b.closest('.si').remove(); }
+
+// ═══════════════════════════════════════
+//  WORKS LIST
+// ═══════════════════════════════════════
+function addWork() {
+  const i = mkW('', true);
+  document.getElementById('worksList').appendChild(i);
+  i.querySelector('input[type=text]').focus();
+}
+
+// ═══════════════════════════════════════
+//  MATERIALS — Dynamic Category System
+// ═══════════════════════════════════════
+const MAT_PRESETS = [
+  {name:'حديد تسليح', icon:'🔩', units:['طن','كغم'], fields:['batch','diameter']},
+  {name:'ألمنيوم',    icon:'🪟', units:['متر طولي','قطعة','كغم'], fields:['batch']},
+  {name:'كهربائيات',  icon:'⚡', units:['قطعة','متر','علبة','رول'], fields:['batch']},
+  {name:'مواد بناء',  icon:'🧱', units:['م³','كغم','طن','كيس','قطعة'], fields:['batch']},
+  {name:'سباكة',      icon:'🔧', units:['قطعة','متر','علبة'], fields:['batch']},
+  {name:'خرسانة',     icon:'🏗️', units:['م³'], fields:['batch']},
+  {name:'أخرى',       icon:'📦', units:['قطعة','كغم','متر','طن','علبة','رول','م³','م²'], fields:['batch']},
+];
+const DEFAULT_UNITS = ['طن','كغم','قطعة','متر','متر طولي','م²','م³','علبة','رول','كيس','لتر','غالون'];
+
+let _matCatId = 0;
+
+function getUnitsForCategory(catName) {
+  const preset = MAT_PRESETS.find(p => p.name === catName);
+  return preset ? preset.units : DEFAULT_UNITS;
+}
+
+function hasFieldForCategory(catName, field) {
+  const preset = MAT_PRESETS.find(p => p.name === catName);
+  return preset ? preset.fields.includes(field) : true;
+}
+
+function deleteMatCat(btn) {
+  btn.closest('.mat-block').remove();
+}
+
+function renumberMatItems(list) {
+  list.querySelectorAll('.mat-item-badge').forEach(function(b, i){ b.textContent = i+1; });
+  const block = list.closest('.mat-block');
+  const countEl = block.querySelector('.mat-count');
+  if(countEl) countEl.textContent = list.children.length + ' مادة';
+}
+
+function addMatItem(btn) {
+  const list = btn.previousElementSibling; // .mat-items
+  const num  = list.children.length + 1;
+  const block = btn.closest('.mat-block');
+  const catName = block.querySelector('.mat-type-inp').value.trim();
+  const units = getUnitsForCategory(catName);
+  const showDiameter = hasFieldForCategory(catName, 'diameter');
+
+  const card = document.createElement('div');
+  card.className = 'mat-item';
+
+  // Top: badge + description + delete
+  const top = document.createElement('div'); top.className = 'mat-item-top';
+  const badge = document.createElement('div'); badge.className = 'mat-item-badge'; badge.textContent = num;
+  const descInp = document.createElement('input');
+  descInp.type = 'text'; descInp.className = 'mat-item-desc';
+  descInp.placeholder = 'وصف المادة — مثال: حديد تسليح سقف الطابق الأول';
+  descInp.style.cssText = 'flex:1;font-size:13px';
+  const rmBtn = document.createElement('button');
+  rmBtn.type='button'; rmBtn.className='brm'; rmBtn.textContent='✕';
+  rmBtn.onclick = function(){ card.remove(); renumberMatItems(list); };
+  top.append(badge, descInp, rmBtn);
+
+  // Details row
+  const row = document.createElement('div'); row.className = 'mat-item-row';
+  if(showDiameter) row.style.gridTemplateColumns = '1fr 1fr 1fr 1fr';
+
+  // Batch/reference
+  const fBatch = document.createElement('div'); fBatch.className = 'f';
+  const lBatch = document.createElement('label'); lBatch.textContent = 'رقم الوجبة / المرجع';
+  const iBatch = document.createElement('input'); iBatch.type='text'; iBatch.placeholder='مثال: الوجبة 9'; iBatch.className='mat-batch';
+  fBatch.append(lBatch, iBatch);
+  row.appendChild(fBatch);
+
+  // Diameter (only for rebar)
+  if(showDiameter) {
+    const fDiam = document.createElement('div'); fDiam.className = 'f';
+    const lDiam = document.createElement('label'); lDiam.textContent = 'القطر (ملم)';
+    const iDiam = document.createElement('input'); iDiam.type='number'; iDiam.placeholder='16'; iDiam.min='6'; iDiam.max='40'; iDiam.className='mat-diam';
+    fDiam.append(lDiam, iDiam);
+    row.appendChild(fDiam);
+  }
+
+  // Quantity
+  const fQty = document.createElement('div'); fQty.className = 'f';
+  const lQty = document.createElement('label'); lQty.textContent = 'الكمية';
+  const iQty = document.createElement('input'); iQty.type='number'; iQty.placeholder='0'; iQty.step='0.1'; iQty.min='0'; iQty.className='mat-qty';
+  fQty.append(lQty, iQty);
+  row.appendChild(fQty);
+
+  // Unit
+  const fUnit = document.createElement('div'); fUnit.className = 'f';
+  const lUnit = document.createElement('label'); lUnit.textContent = 'الوحدة';
+  const sUnit = document.createElement('select'); sUnit.className='mat-unit';
+  units.forEach(function(u){ const o=document.createElement('option'); o.textContent=u; sUnit.appendChild(o); });
+  fUnit.append(lUnit, sUnit);
+  row.appendChild(fUnit);
+
+  card.append(top, row);
+  list.appendChild(card);
+  descInp.focus();
+  renumberMatItems(list);
+}
+
+function addMatCategory(defaultName, defaultIcon) {
+  _matCatId++;
+  const block = document.createElement('div');
+  block.className = 'mat-block';
+
+  const icon = defaultIcon || '📦';
+
+  // Head
+  const head = document.createElement('div'); head.className = 'mat-head';
+  const iconEl = document.createElement('div'); iconEl.className = 'mat-icon'; iconEl.textContent = icon;
+  const typeInp = document.createElement('input');
+  typeInp.className = 'mat-type-inp';
+  typeInp.type = 'text';
+  typeInp.placeholder = 'نوع المادة — مثال: حديد تسليح، ألمنيوم، كهربائيات…';
+  typeInp.value = defaultName || '';
+  const countEl = document.createElement('span'); countEl.className='mat-count'; countEl.textContent='0 مادة';
+  const delBtn = document.createElement('button');
+  delBtn.type='button'; delBtn.className='brm';
+  delBtn.setAttribute('title','حذف الفئة');
+  delBtn.textContent='✕';
+  delBtn.onclick = function(){ deleteMatCat(this); };
+  head.append(iconEl, typeInp, countEl, delBtn);
+
+  // Body
+  const body   = document.createElement('div'); body.className = 'mat-body';
+  const list   = document.createElement('div'); list.className = 'mat-items';
+  const addBtn = document.createElement('button');
+  addBtn.type='button'; addBtn.className='btn-add-mat-item';
+  addBtn.textContent = '+ إضافة مادة';
+  addBtn.onclick = function(){ addMatItem(this); };
+  body.append(list, addBtn);
+
+  block.append(head, body);
+  document.getElementById('matContainer').appendChild(block);
+  typeInp.focus();
+  // Auto-add first item
+  addMatItem(addBtn);
+  return block;
+}
+
+// Quick-pick chips
+(function initMatChips(){
+  const container = document.getElementById('matContainer');
+  const chips = document.createElement('div'); chips.className = 'mat-chips'; chips.id = 'matChips';
+  MAT_PRESETS.forEach(function(p){
+    const chip = document.createElement('button');
+    chip.type = 'button'; chip.className = 'mat-chip';
+    chip.innerHTML = '<span class="mat-chip-icon">' + p.icon + '</span>' + p.name;
+    chip.onclick = function(){ addMatCategory(p.name, p.icon); };
+    chips.appendChild(chip);
+  });
+  container.parentNode.insertBefore(chips, container);
+})();
+
+// Pre-fill default rebar entry
+(function initMaterials(){
+  const block = addMatCategory('حديد تسليح', '🔩');
+  const items = block.querySelectorAll('.mat-item');
+  if(items[0]) {
+    items[0].querySelector('.mat-item-desc').value = 'حديد تسليح سقف الطابق الأول';
+    items[0].querySelector('.mat-batch').value = 'الوجبة التاسعة';
+    const diamInp = items[0].querySelector('.mat-diam');
+    if(diamInp) diamInp.value = '16';
+    items[0].querySelector('.mat-qty').value = '5';
+  }
+})();
+
+document.getElementById('btnAddMatCat').onclick = function(){ addMatCategory('', '📦'); };
+
+function collectMaterials() {
+  return Array.from(document.querySelectorAll('.mat-block')).map(function(block){
+    const category = block.querySelector('.mat-type-inp').value.trim();
+    const items = Array.from(block.querySelectorAll('.mat-item')).map(function(card){
+      const desc = card.querySelector('.mat-item-desc').value.trim();
+      const batch = card.querySelector('.mat-batch')?.value?.trim() || '';
+      const diam = card.querySelector('.mat-diam')?.value || null;
+      const qty = parseFloat(card.querySelector('.mat-qty')?.value) || 0;
+      const unit = card.querySelector('.mat-unit')?.value || '';
+      return desc ? {description: desc, batch: batch, diameter_mm: diam ? +diam : null, quantity: qty, unit: unit} : null;
+    }).filter(Boolean);
+    return category ? {category: category, items: items} : null;
+  }).filter(Boolean);
+}
+
+// ═══════════════════════════════════════
+//  PHOTOS — with base64 storage
+// ═══════════════════════════════════════
+function compressImage(file, maxWidth, quality) {
+  return new Promise(function(resolve){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      const img = new Image();
+      img.onload = function(){
+        const canvas = document.createElement('canvas');
+        let w = img.width, h = img.height;
+        if(w > maxWidth){ h = Math.round(h * maxWidth / w); w = maxWidth; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function previewPhotosTo(inp, gridId) {
+  const g = document.getElementById(gridId);
+  Array.from(inp.files).forEach(function(f){
+    compressImage(f, 1200, 0.7).then(function(base64){
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:relative;display:inline-block';
+      wrap.dataset.base64 = base64;
+      wrap.dataset.filename = f.name;
+      const img = document.createElement('img'); img.src = base64;
+      const rmBtn = document.createElement('button');
+      rmBtn.type='button';
+      rmBtn.style.cssText = 'position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:none;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1';
+      rmBtn.textContent = '✕';
+      rmBtn.onclick = function(){ wrap.remove(); };
+      wrap.append(img, rmBtn);
+      g.appendChild(wrap);
+    });
+  });
+}
+
+function collectPhotos(gridId) {
+  return Array.from(document.getElementById(gridId).querySelectorAll('[data-base64]')).map(function(el){
+    return { filename: el.dataset.filename, data: el.dataset.base64 };
+  });
+}
+
+// ═══════════════════════════════════════
+//  COLLECT ALL DATA → JSON
+// ═══════════════════════════════════════
+function getList(id, hasRole) {
+  return Array.from(document.getElementById(id).querySelectorAll('.si')).map(function(el){
+    const n = el.querySelector('input[type=text]')?.value?.trim();
+    if (!n) return null;
+    return hasRole ? {name:n, role:el.querySelector('select')?.value||''} : n;
+  }).filter(Boolean);
+}
+
+function collectData() {
+  const works = Array.from(document.querySelectorAll('#worksList .wi')).map(function(w){
+    return {text: w.querySelector('input[type=text]')?.value?.trim(), done: w.querySelector('.wck')?.checked};
+  }).filter(function(w){ return w.text; });
+
+  const mats = collectMaterials();
+
+  return {
+    report_date: document.getElementById('rDate').value,
+    report_ref:  document.getElementById('rRef').value,
+    phase:       document.getElementById('rPhase').value,
+    reporter:    document.getElementById('rReporter').value,
+    weather:     document.getElementById('rWeather').value,
+    company:     'شركة أرض القدس الهندسية',
+    project:     'متحف العتبة العباسية المقدسة',
+    staff: {
+      engineers:          getList('engList', false),
+      technical:          getList('techList', true),
+      workers_alquds:     +document.getElementById('wAlq').value || 0,
+      secondary_crews:    collectCrews()
+    },
+    ongoing_works:          works,
+    works_photos:           collectPhotos('worksPhotoGrid'),
+    materials_received:     mats,
+    materials_photos:       collectPhotos('matsPhotoGrid'),
+    notes:        document.getElementById('notes').value.trim(),
+    submitted_at: new Date().toISOString()
+  };
+}
+
+// ═══════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.innerHTML = '<span>' + (type==='ok'?'✅':'❌') + '</span><span>' + msg + '</span>';
+  t.className = 'toast ' + type + ' show';
+  setTimeout(function(){ t.classList.remove('show'); }, 4500);
+}
+
+// ═══════════════════════════════════════
+//  WEBHOOK CONFIG
+// ═══════════════════════════════════════
+// ✏️ ضع رابط الـ webhook الخاص بك هنا:
+const WEBHOOK_URL = 'https://n8n.srv1380367.hstgr.cloud/webhook/daily-report';
+
+// Set the input field value
+document.getElementById('webhookUrl').value = WEBHOOK_URL;
+
+// Admin toggle: click logo 3 times to show webhook config
+let _logoClicks = 0;
+document.querySelector('.hs-logo')?.addEventListener('click', function(){
+  _logoClicks++;
+  if(_logoClicks >= 3){
+    const el = document.getElementById('whConfig');
+    el.style.display = el.style.display === 'none' ? 'flex' : 'none';
+    _logoClicks = 0;
+  }
+  setTimeout(function(){ _logoClicks = 0; }, 2000);
+});
+
+// ═══════════════════════════════════════
+//  SUBMIT → POST to Webhook
+// ═══════════════════════════════════════
+document.getElementById('rf').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('subBtn');
+
+  // Get webhook URL (from input or default)
+  const whUrl = document.getElementById('webhookUrl').value.trim() || WEBHOOK_URL;
+  if(!whUrl || whUrl.includes('YOUR-N8N-DOMAIN')){
+    showToast('⚠️ يرجى ضبط رابط الـ Webhook أولاً', 'err');
+    return;
+  }
+
+  // Validate required fields
+  if(!document.getElementById('rDate').value){
+    showToast('يرجى تحديد تاريخ التقرير', 'err');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> جارٍ الإرسال…';
+
+  try {
+    const payload = collectData();
+    console.log('📋 Report JSON:', JSON.stringify(payload, null, 2));
+
+    const response = await fetch(whUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if(!response.ok) throw new Error('HTTP ' + response.status);
+
+    showToast('تم إرسال التقرير بنجاح ✅', 'ok');
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تم الإرسال';
+    setTimeout(function(){
+      btn.disabled = false;
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg> إرسال التقرير';
+    }, 3000);
+  } catch(err) {
+    console.error('❌ Submit error:', err);
+    showToast('فشل الإرسال: ' + err.message, 'err');
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg> إرسال التقرير';
+  }
+});
+
+// ═══════════════════════════════════════
+//  RESET
+// ═══════════════════════════════════════
+function resetForm() {
+  if (!confirm('مسح جميع البيانات؟')) return;
+  document.getElementById('rf').reset();
+  document.getElementById('rDate').value = TODAY;
+  document.getElementById('worksPhotoGrid').innerHTML = '';
+  document.getElementById('matsPhotoGrid').innerHTML = '';
+  document.getElementById('matContainer').innerHTML = '';
+  document.getElementById('dateLbl').textContent = todayFmt;
+  document.getElementById('todayLbl').textContent = todayFmt;
+}
+
+// ═══════════════════════════════════════
+//  STEPPER SCROLL SYNC
+// ═══════════════════════════════════════
+function goS(id) { document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}); }
+const SIDS = ['s1','s2','s3','s4','s5','s6','s7'];
+const STPS = document.querySelectorAll('.stp');
+window.addEventListener('scroll', function(){
+  let c = 0;
+  SIDS.forEach(function(id,i){ const el=document.getElementById(id); if(el && el.getBoundingClientRect().top < 160) c=i; });
+  STPS.forEach(function(s,i){ s.classList.toggle('active', i===c); });
+}, {passive:true});
+</script>
+</body>
+</html>
